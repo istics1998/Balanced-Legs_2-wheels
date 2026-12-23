@@ -109,7 +109,6 @@ void INS_Task(void)
     }
 
     count++;
-//    USART_Vofa_Justfloat_Transmit(INS.Yaw,INS.Pitch,INS.Roll);
 }
 
 

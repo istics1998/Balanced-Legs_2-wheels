@@ -273,7 +273,7 @@ typedef struct{
     float v_m_per_s; // ???????
     float yaw_rad;
     float roll_rad;
-    float height_m ; // ??????? testing
+    float height_m ; // ÍÈ³¤Ä¿±ê
     float spin_speed;
 
 } ChassisCtrlInfo;
@@ -465,7 +465,6 @@ typedef struct{
     InverseKinematics inverse_kinematics;
 } VMC;
 /*****************************************************************************/
-
 
 
 /** ??????? **/

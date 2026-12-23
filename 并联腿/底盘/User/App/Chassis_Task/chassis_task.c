@@ -17,7 +17,7 @@
 #include "vofa.h"
 
 static bool chassis_feedback_ready = false;
-static int calc_count = 0;//Test
+static int calc_count = 0;
 /** ����pid��ʼ�� **/
 static void chassis_pid_init() {
 
@@ -134,7 +134,6 @@ static void chassis_off_ground_check(void) {
     float left_support = chassis.leg_L.Fn;
     float right_support = chassis.leg_R.Fn;
     float total_support = left_support + right_support;
-//    USART_Vofa_Justfloat_Transmit(total_support,chassis.chassis_on_ground_state,0);
     float expected_weight = -6.5f ; //����²��� //40
     // ������ȳ�~���ȳ� total -50~10
     if (total_support < expected_weight)
@@ -247,135 +246,6 @@ static void chassis_selfhelp(void)
         chassis.chassis_recover_finish = false;
     }
 }
-///test
-// static void chassis_selfhelp(void)
-//{
-//    static uint32_t selfhelp_timer = 0;
-//    static SelfHelpState selfhelp_state = SELFHELP_IDLE;
-//
-//    chassis_recover_state_check();
-//
-//    if(chassis.chassis_recover_finish == false) {
-//        // 如果状态机为空闲，根据倾斜方向初始化
-//        if(selfhelp_state == SELFHELP_IDLE) {
-//            selfhelp_state = SELFHELP_PREPARE;
-//            selfhelp_timer = xTaskGetTickCount();
-//        }
-//
-//        uint32_t current_time = xTaskGetTickCount();
-//        uint32_t elapsed_time = current_time - selfhelp_timer;
-//
-//        switch(selfhelp_state) {
-//            case SELFHELP_PREPARE:
-//                // 准备阶段：收缩腿部
-//                chassis.chassis_ctrl_info.height_m = 0.15f;  // 适当收缩
-//
-//                // 直接设置关节力矩进行收缩
-//                if(chassis.imu_reference.pitch_rad < 0.0f) {
-//                    // 向前倾斜
-//                    chassis.leg_L.joint_F_torque = -30.0f;
-//                    chassis.leg_L.joint_B_torque = -30.0f;
-//                    chassis.leg_R.joint_F_torque = -30.0f;
-//                    chassis.leg_R.joint_B_torque = -30.0f;
-//                } else {
-//                    // 向后倾斜
-//                    chassis.leg_L.joint_F_torque = 30.0f;
-//                    chassis.leg_L.joint_B_torque = 30.0f;
-//                    chassis.leg_R.joint_F_torque = 30.0f;
-//                    chassis.leg_R.joint_B_torque = 30.0f;
-//                }
-//
-//                // 准备1秒后进入抬腿阶段
-//                if(elapsed_time > 1000) {
-//                    selfhelp_state = SELFHELP_LIFT_LEG;
-//                    selfhelp_timer = current_time;
-//                }
-//                break;
-//
-//            case SELFHELP_LIFT_LEG:
-//                // 抬腿阶段：强力抬腿
-//                if(chassis.imu_reference.pitch_rad < 0.0f) {
-//                    // 向前倾斜：抬前腿
-//                    chassis.leg_L.joint_F_torque = 80.0f;   // 大力抬前腿
-//                    chassis.leg_L.joint_B_torque = -40.0f;  // 后腿推地
-//                    chassis.leg_R.joint_F_torque = 80.0f;
-//                    chassis.leg_R.joint_B_torque = -40.0f;
-//                    chassis.leg_L.wheel_torque = 25.0f;     // 轮子向后
-//                    chassis.leg_R.wheel_torque = 25.0f;
-//                } else {
-//                    // 向后倾斜：抬后腿
-//                    chassis.leg_L.joint_F_torque = -40.0f;  // 前腿推地
-//                    chassis.leg_L.joint_B_torque = 80.0f;   // 大力抬后腿
-//                    chassis.leg_R.joint_F_torque = -40.0f;
-//                    chassis.leg_R.joint_B_torque = 80.0f;
-//                    chassis.leg_L.wheel_torque = -25.0f;    // 轮子向前
-//                    chassis.leg_R.wheel_torque = -25.0f;
-//                }
-//
-//                // 抬腿0.5秒后进入推地阶段
-//                if(elapsed_time > 500) {
-//                    selfhelp_state = SELFHELP_PUSH_GROUND;
-//                    selfhelp_timer = current_time;
-//                }
-//                break;
-//
-//            case SELFHELP_PUSH_GROUND:
-//                // 推地阶段：快速伸展
-//                chassis.chassis_ctrl_info.height_m = 0.3f;  // 伸展
-//
-//                // 施加很大的伸展力矩
-//                if(chassis.imu_reference.pitch_rad < 0.0f) {
-//                    chassis.leg_L.joint_F_torque = -60.0f;  // 前腿向下推
-//                    chassis.leg_L.joint_B_torque = 100.0f;  // 后腿强力推
-//                    chassis.leg_R.joint_F_torque = -60.0f;
-//                    chassis.leg_R.joint_B_torque = 100.0f;
-//                    chassis.leg_L.wheel_torque = 30.0f;
-//                    chassis.leg_R.wheel_torque = 30.0f;
-//                } else {
-//                    chassis.leg_L.joint_F_torque = 100.0f;  // 前腿强力推
-//                    chassis.leg_L.joint_B_torque = -60.0f;  // 后腿向下推
-//                    chassis.leg_R.joint_F_torque = 100.0f;
-//                    chassis.leg_R.joint_B_torque = -60.0f;
-//                    chassis.leg_L.wheel_torque = -30.0f;
-//                    chassis.leg_R.wheel_torque = -30.0f;
-//                }
-//
-//                // 推地0.3秒后检查
-//                if(elapsed_time > 300) {
-//                    selfhelp_state = SELFHELP_CHECK;
-//                    selfhelp_timer = current_time;
-//                }
-//                break;
-//
-//            case SELFHELP_CHECK:
-//                // 检查阶段：短暂保持
-//                if(elapsed_time > 200) {
-//                    // 检查倾角是否恢复
-//                    if(ABS(chassis.imu_reference.pitch_rad) <= RECOVER_RAD) {
-//                        // 恢复成功
-//                        selfhelp_state = SELFHELP_IDLE;
-//                        chassis.chassis_recover_finish = true;
-//
-//                        // 恢复常规控制
-//                        chassis.leg_L.joint_F_torque = 0;
-//                        chassis.leg_L.joint_B_torque = 0;
-//                        chassis.leg_R.joint_F_torque = 0;
-//                        chassis.leg_R.joint_B_torque = 0;
-//                        chassis.leg_L.wheel_torque = 0;
-//                        chassis.leg_R.wheel_torque = 0;
-//                    } else {
-//                        // 恢复失败，重新尝试
-//                        selfhelp_state = SELFHELP_PREPARE;
-//                        selfhelp_timer = current_time;
-//                    }
-//                }
-//                break;
-//        }
-//    } else {
-//        // 自救完成，重置状态机
-//        selfhelp_state = SELFHELP_IDLE;
-//    }
-//}
 /** ��ȡ���̴��������� **/
 static void get_IMU_info(void) {
 
@@ -504,7 +374,6 @@ static void wheel_calc(void)
                                          target_yaw_speed);
 
 
-
     /* ============================= 3.2 加入目标输入 ============================= */
 
     chassis.leg_L.wheel_torque =  wheel_K_L[0] * (chassis.leg_L.state_variable_feedback.theta - 0.0f)
@@ -560,7 +429,6 @@ static void joint_calc(void)
     chassis.steer_compensatory_torque =  CHASSIS_LEG_COORDINATION_PID_P * (0.0f - chassis.phi0_error)
                                          + CHASSIS_LEG_COORDINATION_PID_D * (0.0f - chassis.d_phi0_error); // ע��΢��������
 
-    // USART_Vofa_Justfloat_Transmit(chassis.phi0_error,0,0);
     /* ============================= 3.2 加入目标输入 ============================= */
     chassis.leg_L.vmc.forward_kinematics.Fxy_set_point.E.Tp_set_point =  joint_K_L[0] * (chassis.leg_L.state_variable_feedback.theta - 0.0f)
                                                                          + joint_K_L[1] * (chassis.leg_L.state_variable_feedback.theta_dot - 0.0f)
@@ -838,10 +706,6 @@ static void joint_calc(void)
 
     chassis.leg_R.joint_F_torque = chassis.leg_R.vmc.forward_kinematics.T1_T4_set_point.E.T4_set_point;//F
     chassis.leg_R.joint_B_torque = chassis.leg_R.vmc.forward_kinematics.T1_T4_set_point.E.T1_set_point;//B
-    //
-    // USART_Vofa_Justfloat_Transmit(chassis.leg_L.joint_F_torque - chassis.leg_R.joint_F_torque
-    //     , chassis.leg_L.joint_B_torque -  chassis.leg_R.joint_B_torque  ,0);
-
     /* ============================= 限幅 ============================= */
 
     VAL_LIMIT(chassis.leg_R.joint_F_torque, MIN_JOINT_TORQUE, MAX_JOINT_TORQUE);
@@ -1025,7 +889,6 @@ static void chassis_jump_task()
 }
 
 
-
 /** ������������ **/
 static void send_torque_task(float joint_LF_torque, float joint_LB_torque, float joint_RF_torque, float joint_RB_torque,
                              float wheel_L_torque, float wheel_R_torque,
@@ -1108,7 +971,7 @@ void chassis_task(void)
             break;
         }
     }
-//testing
+
     send_torque_task(-chassis.leg_L.joint_F_torque,
                      -chassis.leg_L.joint_B_torque,
                      chassis.leg_R.joint_F_torque,
@@ -1117,40 +980,5 @@ void chassis_task(void)
                      -chassis.leg_R.wheel_torque,
                      vel,
                      Kd);
-
-//    send_torque_task(-chassis.leg_L.joint_F_torque,
-//                     -chassis.leg_L.joint_B_torque,
-//                     chassis.leg_R.joint_F_torque,
-//                     chassis.leg_R.joint_B_torque,
-//                      100,
-//                     100,
-//                     vel,
-//                     Kd);
-
-//     send_torque_task(5,
-//              -5,
-//              5,
-//              5,
-//              0,0,
-//              vel,
-//              Kd);
-
-
-    // send_torque_task(0,
-    //                  0,
-    //                  0,
-    //                  0,
-    //                  0,
-    //                  0,
-    //                  0,
-    //                  0);
-
-//     USART_Vofa_Justfloat_Transmit(-chassis.leg_L.wheel_torque,-chassis.leg_R.wheel_torque,0);
-//    5jump 1off2on 0not
-//    USART_Vofa_Justfloat_Transmit(-chassis.leg_L.wheel_torque ,-chassis.leg_R.wheel_torque,0);
-
-    // USART_Vofa_Justfloat_Transmit((float)((int)(joint[RB].torque) * 100 + (int)(joint[RF].torque)),//4 3     4 4    26 39    -4 0       1 30
-    //                               (float)((int)(joint[LB].torque) * 100 + (int)(joint[LF].torque)),//2 1    -5 4    0 26     -4/-2 4    0  1
-    //                               0); // 添加缺失的参数
 
 }

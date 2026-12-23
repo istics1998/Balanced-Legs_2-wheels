@@ -323,40 +323,6 @@ static void set_chassis_ctrl_info() {
          }
      }
 
-//     chassis.chassis_ctrl_info.height_m = 0.165f / 660 * rc_ctrl.rc.ch[CHASSIS_LEG_CHANNEL] +0.22f;
-//         if(!chassis.chassis_recover_finish)
-//         {
-//             chassis.chassis_ctrl_info.height_m = MIN_L0;
-//         }
-
-    // USART_Vofa_Justfloat_Transmit(rc_ctrl.rc.ch[CHASSIS_LEG_CHANNEL],chassis.chassis_ctrl_info.height_m,0);
-
-//testing
-//    if(!chassis.chassis_recover_finish)
-//    {
-//        chassis.chassis_ctrl_info.height_m = MIN_L0;
-//    }
-//
-//
-//    if(rc_ctrl.rc.ch[CHASSIS_LEG_CHANNEL] >= -660 && rc_ctrl.rc.ch[CHASSIS_LEG_CHANNEL] <= -300)
-//    {
-//        chassis.chassis_ctrl_info.height_m -= 0.003f;
-//    }
-//    else if(rc_ctrl.rc.ch[CHASSIS_LEG_CHANNEL] <= 660 && rc_ctrl.rc.ch[CHASSIS_LEG_CHANNEL] >= 300)
-//    {
-//        chassis.chassis_ctrl_info.height_m += 0.003f;
-//    }
-//
-//
-//    //limit
-//    if(chassis.chassis_ctrl_info.height_m <= 0.09685f)
-//    {
-//        chassis.chassis_ctrl_info.height_m = 0.09685f;
-//    }
-//    if(chassis.chassis_ctrl_info.height_m >= 0.38685f)
-//     {
-//        chassis.chassis_ctrl_info.height_m = 0.38685f;
-//    }
 }
 
 /** 底盘根据遥控器设置模式 **/
@@ -388,20 +354,6 @@ static void set_chassis_mode() {
          chassis.chassis_last_ctrl_mode = chassis.chassis_ctrl_mode;
          chassis.chassis_ctrl_mode = CHASSIS_SPIN;
      }
-    // else if(switch_is_up(rc_ctrl.rc.s[RC_s_R]) &&
-    //         switch_is_down(rc_ctrl.rc.s[RC_s_L])) {
-//        if (chassis.jump_flag == false)
-//        {
-            // chassis.chassis_last_ctrl_mode = chassis.chassis_ctrl_mode;
-            // chassis.chassis_ctrl_mode = CHASSIS_JUMP;//5
-//        }
-//        else if(chassis.jump_flag == true)// 使能
-//        {
-//            chassis.chassis_last_ctrl_mode = chassis.chassis_ctrl_mode;
-//            chassis.chassis_ctrl_mode = CHASSIS_ENABLE;//3
-//        }
-    // }
-//    USART_Vofa_Justfloat_Transmit(chassis.chassis_ctrl_mode,0,0);
 }
 
 

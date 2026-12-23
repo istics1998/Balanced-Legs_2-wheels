@@ -168,7 +168,7 @@ static void Gimbal_Send_Chassis_Data(void) {
 
     if(count % 2 == 1) // 奇数发，偶数不发，实现500Hz
     {
-        // 调试发射机构用，右边拨杆在上时不再变腿长，也不再小陀螺
+        // 右拨杆上档时，腿长通道置零
         if(switch_is_up(rc_ctrl.rc.s[RC_s_R]))
         {
             chassis_leg_channel = 0;
@@ -402,9 +402,6 @@ void Gimbal_task(void const*pvParameters) {
 //                               0,     //207 无
 //                               0      //208 无
 //        );
-
-
-
 
 
         vTaskDelay(GIMBAL_PERIOD);

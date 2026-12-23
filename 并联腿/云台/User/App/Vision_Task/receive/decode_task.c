@@ -147,7 +147,7 @@ static void decode_unpack_fifo_data(void) {
         }
     }
 
-    //供视觉调试的设计
+    // 未收到有效视觉指令时，清除发射指令
     if (flag3 == 0) {
         robot_ctrl.fire_command = 0;
     }

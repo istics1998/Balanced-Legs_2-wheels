@@ -84,6 +84,4 @@ void speed_calc(void)
 
     // 不融合
     xvEstimateKF_Update(&vaEstimateKF,INS.MotionAccel_n[X],aver_v);//不断更新卡尔曼滤波中的各项参数
-//
-//    USART_Vofa_Justfloat_Transmit(INS.MotionAccel_n[X],aver_v,0);
 }

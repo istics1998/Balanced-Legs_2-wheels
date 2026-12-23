@@ -110,7 +110,7 @@ void RGB_Single_Color(uint16_t RGB_LEN, uint8_t R, uint8_t G, uint8_t B);	// µ¥É
 void RGB_Flow(uint16_t RGB_LEN, uint8_t R, uint8_t G, uint8_t B);	// µ¥µÆÖéÁ÷Ë®µÆ
 void RGB_Rainbow(uint8_t RGB_LEN, uint8_t MODE);    // ²ÊºçµÆÐ§
 
-// ¸÷ÖÖÑÕÉ«²âÊÔ
+// ÑÕÉ«¿ØÖÆ
 void RGB_RED(uint16_t RGB_LEN);		    //ºì
 void RGB_GREEN(uint16_t RGB_LEN);		//ÂÌ
 void RGB_BLUE(uint16_t RGB_LEN);		//À¶

@@ -254,18 +254,12 @@ static void get_IMU_info(void) {
     /** Roll **/
     chassis.imu_reference.roll_rad = -DM_IMU.pitch * DEGREE_TO_RAD;
 
-//    USART_Vofa_Justfloat_Transmit(chassis.imu_reference.pitch_rad, chassis.imu_reference.roll_rad);
-//    USART_Vofa_Justfloat_Transmit(chassis.imu_reference.yaw_total_rad, 0);
-
     /** 陀螺仪角速度赋值 **/
     // rad/s
     chassis.imu_reference.pitch_gyro = -DM_IMU.gyro[X];
     chassis.imu_reference.yaw_gyro = -DM_IMU.gyro[Z];
     chassis.imu_reference.roll_gyro = -DM_IMU.gyro[Y];
 
-//    USART_Vofa_Justfloat_Transmit(chassis.imu_reference.pitch_gyro, 0);
-
-    // m/s
     chassis.imu_reference.ax = -DM_IMU.accel[Y];
     chassis.imu_reference.ay = DM_IMU.accel[X];
     chassis.imu_reference.az = DM_IMU.accel[Z];
@@ -312,10 +306,6 @@ static void chassis_variable_update(float dt) {
     chassis.leg_L.state_variable_feedback.theta_dot = chassis.leg_L.vmc.forward_kinematics.fk_phi.d_phi0 - chassis.imu_reference.pitch_gyro;
     chassis.leg_R.state_variable_feedback.theta_dot = chassis.leg_R.vmc.forward_kinematics.fk_phi.d_phi0 - chassis.imu_reference.pitch_gyro;
 
-//    USART_Vofa_Justfloat_Transmit(chassis.leg_L.state_variable_feedback.theta_dot, chassis.leg_R.state_variable_feedback.theta_dot);
-
-    // 2.1 theta_ddot 通过微分计算
-    // dt to be changed
     chassis.leg_L.state_variable_feedback.theta_ddot =
             (chassis.leg_L.state_variable_feedback.theta_dot - chassis.leg_L.state_variable_feedback.theta_dot_last) /
                     dt;
@@ -624,7 +614,7 @@ static void wheel_calc(void) {
                                     x_dot_ref,
                                     chassis_dt);
 
-    // LQR 轮端，每个 K*state 结果存到 state_variable_wheel_out，方便 VOFA 查看
+    // LQR轮端各状态分量
     chassis.leg_L.state_variable_wheel_out.theta     = wheel_K_L[0] * (chassis.leg_L.state_variable_feedback.theta - THETA_OFFSET);
     chassis.leg_L.state_variable_wheel_out.theta_dot = wheel_K_L[1] * (chassis.leg_L.state_variable_feedback.theta_dot - 0.0f);
     chassis.leg_L.state_variable_wheel_out.x         = 0.0f;
@@ -827,8 +817,6 @@ static void joint_calc(void) {
 //           - chassis.roll_compensatory_torque;
 
 
-
-
     /** End End End End End End End End End End End End End End End End End End End End End End End End **/
 
     // 通过VMC解算关节力矩
@@ -1012,49 +1000,5 @@ void chassis_task(void) {
                          0,
                          0,
                          0);
-
-//    MIT_send_torque_task(0,
-//                         0,
-//                         0,
-//                         0,
-//                         chassis.leg_L.wheel_torque,
-//                         chassis.leg_R.wheel_torque,
-//                         0,
-//                         0,
-//                         0,
-//                         0);
-
-//    MIT_send_torque_task(chassis.leg_L.joint_F_torque,
-//                         chassis.leg_L.joint_B_torque,
-//                         0,
-//                         0,
-//                         0,
-//                         0,
-//                         0,
-//                         0,
-//                         0,
-//                         0);
-
-//    MIT_send_torque_task(chassis.leg_L.joint_F_torque,
-//                         chassis.leg_L.joint_B_torque,
-//                         -chassis.leg_R.joint_F_torque,
-//                         -chassis.leg_R.joint_B_torque,
-//                         0,
-//                         0,
-//                         0,
-//                         0,
-//                         0,
-//                         0);
-
-//    MIT_send_torque_task(chassis.leg_L.joint_F_torque,
-//                         chassis.leg_L.joint_B_torque,
-//                         -chassis.leg_R.joint_F_torque,
-//                         -chassis.leg_R.joint_B_torque,
-//                         chassis.leg_L.wheel_torque,
-//                         chassis.leg_R.wheel_torque,
-//                         0,
-//                         0,
-//                         0,
-//                         0);
 
 }

@@ -101,19 +101,11 @@ void vmc_phi_update(Leg *leg_L, Leg *leg_R) {
     float RF_joint_pos = (get_joint_motors() + 2)->pos_r;
     float RB_joint_pos = (get_joint_motors() + 3)->pos_r;
 
-//    USART_Vofa_Justfloat_Transmit(LF_joint_pos,LB_joint_pos);
-//    USART_Vofa_Justfloat_Transmit(RF_joint_pos,RB_joint_pos);
-
-
     leg_L->vmc.forward_kinematics.fk_phi.phi1 = wrap_pi(LF_joint_pos + PHI1_OFFSET);
     leg_L->vmc.forward_kinematics.fk_phi.phi4 = wrap_pi(LB_joint_pos + PHI4_OFFSET);
     leg_R->vmc.forward_kinematics.fk_phi.phi1 = wrap_pi(-RF_joint_pos + PHI1_OFFSET);
     leg_R->vmc.forward_kinematics.fk_phi.phi4 = wrap_pi(-RB_joint_pos + PHI4_OFFSET);
 
-//    USART_Vofa_Justfloat_Transmit(leg_L->vmc.forward_kinematics.fk_phi.phi4,leg_L->vmc.forward_kinematics.fk_phi.phi1);
-//    USART_Vofa_Justfloat_Transmit(leg_R->vmc.forward_kinematics.fk_phi.phi4,leg_R->vmc.forward_kinematics.fk_phi.phi1);
-
-    // 角速度
     float LF_joint_speed = (get_joint_motors() + 0)->angular_vel;
     float LB_joint_speed = (get_joint_motors() + 1)->angular_vel;
     float RF_joint_speed = (get_joint_motors() + 2)->angular_vel;
@@ -124,8 +116,6 @@ void vmc_phi_update(Leg *leg_L, Leg *leg_R) {
     leg_R->vmc.forward_kinematics.fk_phi.phi1_dot = -RF_joint_speed;
     leg_R->vmc.forward_kinematics.fk_phi.phi4_dot = -RB_joint_speed;
 
-//    USART_Vofa_Justfloat_Transmit(leg_L->vmc.forward_kinematics.fk_phi.phi4_dot,leg_L->vmc.forward_kinematics.fk_phi.phi1_dot);
-//    USART_Vofa_Justfloat_Transmit(leg_R->vmc.forward_kinematics.fk_phi.phi4_dot,leg_R->vmc.forward_kinematics.fk_phi.phi1_dot);
 }
 
 // vmc正运动学解算
@@ -500,13 +490,5 @@ void vmc_calc(float dt) {
                                               chassis.leg_R.vmc.forward_kinematics.fk_phi.phi0);
     }
 
-//    USART_Vofa_Justfloat_Transmit(chassis.leg_L.vmc.forward_kinematics.fk_phi.phi0, chassis.leg_L.vmc.forward_kinematics.fk_L0.L0);
-//    USART_Vofa_Justfloat_Transmit(chassis.leg_R.vmc.forward_kinematics.fk_phi.phi0, chassis.leg_R.vmc.forward_kinematics.fk_L0.L0);
-
-//    USART_Vofa_Justfloat_Transmit(chassis.leg_L.vmc.forward_kinematics.fk_L0.L0_dot, chassis.leg_L.vmc.forward_kinematics.fk_phi.d_phi0);
-//    USART_Vofa_Justfloat_Transmit(chassis.leg_R.vmc.forward_kinematics.fk_L0.L0_dot, chassis.leg_R.vmc.forward_kinematics.fk_phi.d_phi0);
-
-
-    // 腿部协调处理
     leg_coordinate_handle(dt);
 }
