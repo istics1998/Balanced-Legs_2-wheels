@@ -1,0 +1,17 @@
+build/
+cmake-build-*/
+.idea/
+.vscode/
+__pycache__/
+slprj/
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.map
+*.asv
+*.slxc
+*.bak
+.env
+.env.*
