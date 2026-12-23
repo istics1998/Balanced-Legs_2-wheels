@@ -4,6 +4,6 @@
 
 | 目录 | 工程 | 主控 |
 |---|---|---|
-| `串联腿/底盘` | DM串联腿底盘 | STM32H723 |
-| `并联腿/底盘` | 并联腿底盘 | STM32F407 |
-| `并联腿/云台` | 并联腿配套云台 | STM32F407 |
+| `serial_leg/chassis` | DM串联腿底盘 | STM32H723 |
+| `parallel_leg/chassis` | 并联腿底盘 | STM32F407 |
+| `parallel_leg/gimbal` | 并联腿配套云台 | STM32F407 |
